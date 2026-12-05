@@ -1,11 +1,12 @@
 # An Elementary Proof of Colton's Conjecture 2: Infinitely Many Consecutive Refactorable Numbers
 
+[![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--12--05--000017-brightgreen)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000017&version=1)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 ## Abstract & Main Theorems
 
-A positive integer $`n \ge 1`$ is called **refactorable** (or a $`\tau`$-number, [OEIS A033950](https://oeis.org/A033950)) if its divisor count $`\tau(n) = |\{d \in \mathbb{Z}_{>0} : d \mid n\}|`$ divides $`n`$. While the set of refactorable numbers has natural density zero (Kennedy–Cooper, 1990) and no three consecutive integers can all be refactorable (Zelinsky, 2002), the question of whether there exist infinitely many consecutive refactorable pairs $`(n, n + 1)`$—**Colton's Conjecture 2 (1999)**, corresponding to the infinitude of [OEIS A114617](https://oeis.org/A114617)—remained open.
+A positive integer $`n \ge 1`$ is called **refactorable** (or a $`\tau`$-number, [OEIS A033950](https://oeis.org/A033950)) if its divisor count $`\tau(n) = |\{d \in \mathbb{Z}_{>0} : d \mid n\}|`$ divides $`n`$. While the set of refactorable numbers has natural density zero (Kennedy–Cooper, 1990) and no three consecutive integers can all be refactorable (Zelinsky, 2002), the question of whether there exist infinitely many consecutive refactorable pairs $`(n, n + 1)`$—**Colton's Conjecture 2 (1999)**, corresponding to the infinitude of [OEIS A114617](https://oeis.org/A114617)—was listed as open in the Wikipedia article on refactorable numbers and in the Formal Conjectures repository.
 
 We give a **completely elementary, unconditional proof** of Colton's Conjecture 2 using only integer arithmetic, the Chinese Remainder Theorem, a union-bound sieve for simultaneous squarefreeness of three linear forms, and an elementary upper bound on the distinct prime factor count $`\omega(N)`$. For every integer $`r \ge 25`$, we construct an explicit pair $`(n, n + 1)`$ with $`n > r`$ of the form
 
