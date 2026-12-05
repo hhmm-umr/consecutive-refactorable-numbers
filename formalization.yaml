@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Elementary Proof of Colton's Conjecture 2 (Infinitely Many Consecutive Refactorable Numbers)"
+  description: >-
+    A complete, self-contained elementary proof of Simon Colton's Conjecture 2 (1999):
+    there exist infinitely many positive integers n such that both n and n + 1 are
+    refactorable (tau-numbers, OEIS A033950 / A114617), meaning tau(n) divides n and
+    tau(n + 1) divides n + 1. Using a Chinese Remainder Theorem parametrization
+    m(t)^2 = 3^(2e) L_0(t)^2 and m(t)^2 - 1 = 2^(2^B - 1) L_1(t) L_2(t), an elementary
+    telescoping squarefree union bound over primes q >= 5 (sum 1/q^2 < 1/8), and a
+    five-line prime-factor count bound on omega(L_j(t)), the proof avoids prime-tuple
+    conjectures, Dirichlet's theorem, and analytic number theory entirely.
+  authors:
+    - "hhmm-umr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "hhmm-umr"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N36", "11B83"]
+
+sources:
+  - title: "An elementary proof of Colton's Conjecture 2: infinitely many consecutive refactorable numbers"
+    type: "original-proof"
+    relationship: "other"
+    note: "Original elementary construction and Lean 4 formal proof first presented in this repository."
+  - title: "Refactorable numbers — a machine invention"
+    authors:
+      - "Simon Colton"
+    type: "article"
+    location: "J. Integer Seq. 2 (1999), Art. 99.1.2"
+    relationship: "background"
+    note: "Source of Conjecture 2 asserting infinitely many pairs of consecutive refactorable numbers."
+  - title: "Tau numbers, natural density, and Hardy and Wright's Theorem 437"
+    authors:
+      - "Robert E. Kennedy"
+      - "Curtis N. Cooper"
+    type: "article"
+    location: "Int. J. Math. Math. Sci. 13(2) (1990), 383-386"
+    relationship: "background"
+    note: "Introduced tau-numbers and proved that their natural density is zero."
+  - title: "Tau numbers: a partial proof of a conjecture and other results"
+    authors:
+      - "Joshua Zelinsky"
+    type: "article"
+    location: "J. Integer Seq. 5 (2002), Art. 02.2.8"
+    relationship: "background"
+    note: "Proved that no three consecutive integers are all refactorable."
+  - title: "FormalConjectures/Wikipedia/RefactorableNumber.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/RefactorableNumber.lean"
+    relationship: "background"
+    note: "Source of the verbatim open target RefactorableNumber.infinitely_many_consecutive_refactorable_pairs."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/RefactorableNumber.lean"
+    relationship: "adapts"
+    note: >-
+      Proves the verbatim open target RefactorableNumber.infinitely_many_consecutive_refactorable_pairs
+      from FormalConjectures/Wikipedia/RefactorableNumber.lean.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/NumberTheory/Refactorable.lean"
+    relationship: "adapts"
+    note: >-
+      Reuses the verbatim Lean 4 definition Nat.IsRefactorable (1 <= n and n.divisors.card | n)
+      and basic API from FormalConjecturesForMathlib/NumberTheory/Refactorable.lean.
+
+status:
+  scope: >-
+    Unconditionally proves both RefactorableNumber.infinitely_many_consecutive_refactorable_pairs
+    (Colton's Conjecture 2) and its effective quantitative form
+    RefactorableNumber.exists_consecutive_refactorable_gt, with zero sorry, zero admit,
+    zero native_decide, zero option overrides, and strictly the three standard Lean axioms
+    [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon"]
+      framework: "AI-assisted workflow"
+      tool_setup: "Developed with the assistance of Gemini 4 Neon for mathematical proof construction and Lean 4 / Mathlib formalization."
+      cost:
+        spend_usd: "not tracked"
+  spend_usd: "not tracked"
+  notes: >-
+    Completed by hhmm-umr with the assistance of Gemini 4 Neon, covering the elementary
+    3-linear-form squarefree sieve construction, the omega-bound proof, and the complete
+    Lean 4 / Mathlib formalization.
+
+fidelity:
+  divergences: >-
+    None known. Nat.IsRefactorable matches FormalConjecturesForMathlib/NumberTheory/Refactorable.lean
+    byte-for-byte, and RefactorableNumber.infinitely_many_consecutive_refactorable_pairs matches
+    FormalConjectures/Wikipedia/RefactorableNumber.lean character-for-character.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "hhmm-umr"
+  notes: >-
+    Completed and reviewed with the assistance of Gemini 4 Neon. Verified verbatim
+    alignment with FormalConjectures/Wikipedia/RefactorableNumber.lean and
+    FormalConjecturesForMathlib/NumberTheory/Refactorable.lean; verified clean compilation
+    under lake --wfail build (zero warnings, zero sorry, zero native_decide, all 127
+    declarations strictly within [propext, Classical.choice, Quot.sound]); and verified
+    all small OEIS A114617 pairs and explicit construction examples numerically.
+
+alignment:
+  namespace: "RefactorableNumber"
+  statements:
+    - source: "Colton's Conjecture 2 (1999) / FormalConjectures/Wikipedia/RefactorableNumber.lean"
+      lean: "RefactorableNumber.infinitely_many_consecutive_refactorable_pairs"
+      module: "Solution"
+      status: "proved"
+      note: "Exact verbatim statement of Colton's Conjecture 2, proved unconditionally."
+    - source: "Effective quantitative form of Colton's Conjecture 2"
+      lean: "RefactorableNumber.exists_consecutive_refactorable_gt"
+      module: "Solution"
+      status: "proved"
+      note: "Explicitly produces a consecutive refactorable pair (n, n + 1) with n > r for every r."
+
+acknowledgements: "Lean 4 and Mathlib contributors."
