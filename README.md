@@ -1,6 +1,7 @@
 # An Elementary Proof of Colton's Conjecture 2: Infinitely Many Consecutive Refactorable Numbers
 
 [![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--12--05--000017-brightgreen)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000017&version=1)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24852842.svg)](https://doi.org/10.5281/zenodo.24852842)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
